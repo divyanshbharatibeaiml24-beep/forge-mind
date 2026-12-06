@@ -1,0 +1,22 @@
+generation:
+  required_task_count: 5
+  scoring_weights:
+    usefulness: 0.25
+    novelty: 0.25
+    feasibility: 0.20
+    testability: 0.15
+    regression_safety: 0.15
+  diversity:
+    dimensions:
+      - "configuration"
+      - "state_lifecycle"
+      - "composition_interaction"
+      - "data_transformation"
+      - "policy_control"
+    max_similarity_threshold: 0.62
+  mutation_testing:
+    max_mutants_per_task: 8
+    timeout_seconds: 60
+  harbor:
+    nop_expected_reward: 0.0
+    oracle_expected_reward: 1.0

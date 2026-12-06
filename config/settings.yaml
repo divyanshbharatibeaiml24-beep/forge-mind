@@ -1,0 +1,43 @@
+app:
+  name: "FORGE-MIND"
+  tagline: "Discover the feature. Engineer the challenge. Prove the solution."
+  version: "1.0.0"
+  harbor_target_version: "0.25.x"
+
+paths:
+  workspaces_dir: "workspaces"
+  analysis_dir: "analysis"
+  generated_tasks_dir: "generated_tasks"
+  reports_dir: "reports"
+  logs_dir: "logs"
+
+approved_repositories:
+  - name: "pallets/click"
+    url: "https://github.com/pallets/click"
+    language: "python"
+    test_framework: "pytest"
+    native_validation: "pip install -e .; pytest"
+  - name: "colinhacks/zod"
+    url: "https://github.com/colinhacks/zod"
+    language: "typescript"
+    test_framework: "vitest"
+    native_validation: "pnpm install; pnpm build; vitest"
+  - name: "open-source-parsers/jsoncpp"
+    url: "https://github.com/open-source-parsers/jsoncpp"
+    language: "cpp"
+    test_framework: "ctest"
+    native_validation: "cmake; ctest"
+
+nvidia:
+  base_url: "https://integrate.api.nvidia.com/v1"
+  default_model: "meta/llama-3.3-70b-instruct"
+  available_models:
+    - "meta/llama-3.3-70b-instruct"
+    - "nvidia/llama-3.1-nemotron-70b-instruct"
+    - "qwen/qwen2.5-coder-32b-instruct"
+    - "deepseek-ai/deepseek-r1"
+    - "mistralai/codestral-22b-v0.1"
+    - "meta/llama-3.1-405b-instruct"
+  temperature: 0.2
+  max_tokens: 4096
+  timeout_seconds: 90
